@@ -1,0 +1,35 @@
+q=7 lam=0.1185 alpha+=-0.893 alpha-=-2.107
+./code/rin_test.py:25: RuntimeWarning: invalid value encountered in scalar divide
+  print('   rin=%.1e root=%5s  median|dlogF|=%.3f  max|dlogF|=%.3f  env[0.003,0.01] ratio=%.3f  env[0.01,0.03] ratio=%.3f env[0.03,0.08] ratio=%.3f'%(k[1],str(k[2]),np.median(np.abs(r[s])),np.max(np.abs(r[s])),env(v,0.003,0.01)/env(ref,0.003,0.01),env(v,0.01,0.03)/env(ref,0.01,0.03),env(v,0.03,0.08)/env(ref,0.03,0.08)),flush=True)
+   rin=1.2e-04 root=    1  median|dlogF|=0.000  max|dlogF|=0.000  env[0.003,0.01] ratio=1.000  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=nan
+   rin=1.0e-03 root=    1  median|dlogF|=0.000  max|dlogF|=0.000  env[0.003,0.01] ratio=1.000  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=nan
+   rin=1.0e-03 root=   -1  median|dlogF|=0.763  max|dlogF|=5.880  env[0.003,0.01] ratio=0.050  env[0.01,0.03] ratio=0.025 env[0.03,0.08] ratio=nan
+   rin=1.0e-03 root=rigid  median|dlogF|=0.004  max|dlogF|=0.617  env[0.003,0.01] ratio=0.241  env[0.01,0.03] ratio=1.004 env[0.03,0.08] ratio=nan
+   rin=1.0e-03 root= free  median|dlogF|=0.046  max|dlogF|=2.598  env[0.003,0.01] ratio=0.019  env[0.01,0.03] ratio=0.963 env[0.03,0.08] ratio=nan
+   rin=1.0e-02 root=    1  median|dlogF|=0.000  max|dlogF|=0.076  env[0.003,0.01] ratio=0.908  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=nan
+   rin=1.0e-02 root=   -1  median|dlogF|=0.854  max|dlogF|=6.458  env[0.003,0.01] ratio=0.078  env[0.01,0.03] ratio=0.028 env[0.03,0.08] ratio=nan
+   rin=1.0e-02 root=rigid  median|dlogF|=0.066  max|dlogF|=2.743  env[0.003,0.01] ratio=0.006  env[0.01,0.03] ratio=1.063 env[0.03,0.08] ratio=nan
+   rin=1.0e-02 root= free  median|dlogF|=0.480  max|dlogF|=4.919  env[0.003,0.01] ratio=0.266  env[0.01,0.03] ratio=0.595 env[0.03,0.08] ratio=nan
+   rin=1.0e-01 root=    1  median|dlogF|=0.232  max|dlogF|=6.131  env[0.003,0.01] ratio=0.002  env[0.01,0.03] ratio=1.042 env[0.03,0.08] ratio=nan
+q=10 lam=0.2699 alpha+=-0.779 alpha-=-2.221
+   rin=1.2e-04 root=    1  median|dlogF|=0.000  max|dlogF|=0.000  env[0.003,0.01] ratio=1.000  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=nan
+   rin=1.0e-03 root=    1  median|dlogF|=0.000  max|dlogF|=0.000  env[0.003,0.01] ratio=1.000  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=nan
+   rin=1.0e-03 root=   -1  median|dlogF|=0.693  max|dlogF|=7.051  env[0.003,0.01] ratio=0.068  env[0.01,0.03] ratio=57.797 env[0.03,0.08] ratio=nan
+   rin=1.0e-03 root=rigid  median|dlogF|=0.002  max|dlogF|=1.264  env[0.003,0.01] ratio=2.048  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=nan
+   rin=1.0e-03 root= free  median|dlogF|=0.013  max|dlogF|=1.483  env[0.003,0.01] ratio=0.141  env[0.01,0.03] ratio=1.001 env[0.03,0.08] ratio=nan
+   rin=1.0e-02 root=    1  median|dlogF|=0.000  max|dlogF|=1.067  env[0.003,0.01] ratio=1.030  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=nan
+   rin=1.0e-02 root=   -1  median|dlogF|=0.795  max|dlogF|=5.937  env[0.003,0.01] ratio=0.019  env[0.01,0.03] ratio=385.059 env[0.03,0.08] ratio=nan
+   rin=1.0e-02 root=rigid  median|dlogF|=0.058  max|dlogF|=2.411  env[0.003,0.01] ratio=0.018  env[0.01,0.03] ratio=0.995 env[0.03,0.08] ratio=nan
+   rin=1.0e-02 root= free  median|dlogF|=0.294  max|dlogF|=5.090  env[0.003,0.01] ratio=0.029  env[0.01,0.03] ratio=1.028 env[0.03,0.08] ratio=nan
+   rin=1.0e-01 root=    1  median|dlogF|=0.185  max|dlogF|=3.474  env[0.003,0.01] ratio=0.007  env[0.01,0.03] ratio=0.995 env[0.03,0.08] ratio=nan
+q=20 lam=0.3741 alpha+=-0.710 alpha-=-2.290
+   rin=1.2e-04 root=    1  median|dlogF|=0.000  max|dlogF|=0.000  env[0.003,0.01] ratio=1.000  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=1.000
+   rin=1.0e-03 root=    1  median|dlogF|=0.000  max|dlogF|=0.000  env[0.003,0.01] ratio=1.000  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=1.000
+   rin=1.0e-03 root=   -1  median|dlogF|=0.651  max|dlogF|=4.829  env[0.003,0.01] ratio=3.265  env[0.01,0.03] ratio=0.798 env[0.03,0.08] ratio=1.252
+   rin=1.0e-03 root=rigid  median|dlogF|=0.001  max|dlogF|=0.201  env[0.003,0.01] ratio=0.954  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=1.000
+   rin=1.0e-03 root= free  median|dlogF|=0.005  max|dlogF|=0.605  env[0.003,0.01] ratio=1.251  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=1.000
+   rin=1.0e-02 root=    1  median|dlogF|=0.000  max|dlogF|=0.453  env[0.003,0.01] ratio=0.997  env[0.01,0.03] ratio=1.000 env[0.03,0.08] ratio=1.000
+   rin=1.0e-02 root=   -1  median|dlogF|=0.767  max|dlogF|=5.951  env[0.003,0.01] ratio=19.641  env[0.01,0.03] ratio=0.706 env[0.03,0.08] ratio=1.224
+   rin=1.0e-02 root=rigid  median|dlogF|=0.042  max|dlogF|=3.323  env[0.003,0.01] ratio=0.276  env[0.01,0.03] ratio=1.002 env[0.03,0.08] ratio=1.000
+   rin=1.0e-02 root= free  median|dlogF|=0.181  max|dlogF|=4.247  env[0.003,0.01] ratio=0.281  env[0.01,0.03] ratio=0.990 env[0.03,0.08] ratio=1.002
+   rin=1.0e-01 root=    1  median|dlogF|=0.198  max|dlogF|=3.065  env[0.003,0.01] ratio=0.600  env[0.01,0.03] ratio=1.001 env[0.03,0.08] ratio=0.998

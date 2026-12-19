@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "./code/scan_nonrot.py", line 5, in <module>
+    M=Model(name if name.endswith('.npz') else '../wdmodel/%s.npz'%name); name=name.split('/')[-1].replace('.npz','')
+  File "./code/tides.py", line 46, in __init__
+    d = np.load(path)
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../models/co06_cool_de.npz'

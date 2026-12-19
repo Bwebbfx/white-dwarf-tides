@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotating dynamical tides in white dwarfs</title>
+<meta name="claude:search" content="A research report on how stellar spin changes tidal torques from gravity waves in white dwarfs in compact binaries, re-doing and testing the traditional-approximation calculation of Fuller and Lai 2014. It reads like a scientific paper with figures, torque maps, scaling fits and tables of spin-down times and robustness tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e8ecef);--mute:light-dark(#5b6672,#a3adb7);--line:light-dark(#e3e7eb,#2a3138);--card:light-dark(#f6f7f9,#171c21);--hi:#ffd84a;--hiink:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:24px 18px 80px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:.3em 0 .4em;font-weight:700}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:2.2em 0 .5em;font-weight:700}
+h3{font-size:18px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.mute{color:var(--mute);font-size:14.5px}
+img{max-width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+figure{margin:1.2em 0}figcaption{color:var(--mute);font-size:14px;margin-top:.4em;max-width:90ch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:.8em 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+html{scroll-padding-top:72px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.key{background:var(--hi);color:var(--hiink);border-radius:10px;padding:18px 20px;margin:14px 0}
+.key b{font-size:34px;line-height:1.05;display:block}
+.links{display:flex;gap:16px;flex-wrap:nowrap;font-size:14px;color:var(--mute);padding:10px 0;border-bottom:1px solid var(--line)}
+.links a{flex:none;text-decoration:none}
+@media(min-width:900px){.links{position:sticky;top:0;background:var(--bg);z-index:2}}
+</style>
+<p class="mute">Research report, version 2 · 19 Dec 2026 · Cowling, rigid rotation, outgoing waves at 0.99R · all models and numbers made here, none checked by a person</p>
+<h1>The traditional approximation gets super-synchronous white-dwarf tides wrong by up to 10<sup>5</sup>, and composition sharpness matters even more</h1>
+<div class="top">
+<div>
+<p>Version 1 repeated the Fuller &amp; Lai (2014) calculation within the traditional approximation (TAR) and left three things open: the large-q scaling, the r-wave inner boundary, and the weak-dissipation band. This version removes the approximation where it fails. The Coriolis force is solved in full over the whole star out to 0.97R, matched to TAR outer layers, and the composition steps come from diffusive equilibrium rather than hand-set widths.</p>
+<p><b>The weak band is mostly an artefact of the TAR.</b> For a white dwarf spinning 1.25–2 times faster than the orbit (q ≈ 2–5), the full-Coriolis torque is 1.5–5% of the non-rotating value. The TAR gives 10<sup>−2</sup>–10<sup>−6</sup> of it.</p>
+<p><b>The r-wave torque is settled to a factor of 3.</b> With full Coriolis the centre is regular, so no inner condition has to be chosen. The result lies within ×1.8–2.9 of Fuller's TAR prescription.</p>
+<p><b>The retrograde g-wave torque does not fall at large q.</b> Over q = 3–10 it rises from 2% to 30% of the non-rotating torque.</p>
+<p><b>Prograde torques barely change:</b> within ×0.4–1.0 of the TAR.</p>
+<p><b>The biggest remaining uncertainty is the shape of the composition transitions, not rotation.</b> With diffusive-equilibrium profiles, the non-rotating torque at ω̂ ≈ 0.01 falls about 10<sup>6</sup> below the sharp-step model and Fuller's ω̂<sup>5</sup> law.</p>
+<div class="key"><b>2–5%</b>Full-Coriolis retrograde torque as a fraction of the non-rotating value at q = 2–5, where the traditional approximation gives 10<sup>−2</sup>–10<sup>−6</sup>. For orbits of 10–40 min, spin-down times in that band come out 20 to 5×10<sup>5</sup> times shorter than the TAR predicts.</div>
+</div>
+<figure><img src="figs/fig8_fullcoriolis.png" alt="Torque spectra with full Coriolis and with the traditional approximation for retrograde q = 5 and q = 10, and ratios against q"><figcaption>Full Coriolis (orange) against the TAR with Fuller's forcing (blue) and the non-rotating torque (grey), baseline model. Right: ratios of geometric-mean |F| over 0.01 ≤ ω̂ ≤ 0.05 (0.004–0.05 for q ≥ 10).</figcaption></figure>
+</div>
+
+<nav class="links scroll"><a href="#answers">Answers</a><a href="#de">Composition</a><a href="#full">Full Coriolis</a><a href="#linear">Linear waves</a><a href="#q5">Spin-down</a><a href="#tar">TAR results (v1)</a><a href="#rederived">Re-derived</a><a href="#disagree">Disagreements</a><a href="#notdone">Not done</a></nav>
+
+<h2 id="answers">The five answers, updated</h2>
+<table class="stack">
+<thead><tr><th>Sub-question</th><th>Within the TAR (v1)</th><th>Full Coriolis, realistic transitions (v2)</th><th>Settled?</th></tr></thead>
+<tbody>
+<tr><td>1. Large-q scaling of the retrograde g-wave torque</td><td>F ∝ q<sup>−1.4</sup>. The jump-excited part alone gives q<sup>−6.8</sup>; analytic h²λ<sup>−5/2</sup> gives q<sup>−8.2</sup>.</td><td>No decline. In 0.03 ≤ ω̂ ≤ 0.04, F/F<sub>non-rot</sub> = 0.21, 0.02, 0.02, 0.11, 0.06, 0.17, 0.33 at q = 1, 2, 3, 4, 5, 7, 10, versus 10<sup>−4</sup> or less in the TAR for q ≥ 3.</td><td>Yes for this model: the λ<sup>−5/2</sup> suppression does not happen once the core is treated properly.</td></tr>
+<tr><td>2. Prograde–retrograde asymmetry; weak region</td><td>Retrograde 10<sup>−5</sup>–10<sup>−8</sup> of non-rotating at q = 2–6; r-waves ×24–800 above prograde.</td><td>Retrograde 1.5–4.5% of non-rotating at q = 2–5. Prograde 1.3–1.8× non-rotating. In the r-wave band (q = 10–20, ω̂ &lt; 0.025) about 10<sup>3</sup>× non-rotating.</td><td>Qualitatively yes. The asymmetry is factors of 20–70, not 10<sup>5</sup>.</td></tr>
+<tr><td>3. Effect of the new forcing terms</td><td>×2 effect from q ≈ 1.1; the two terms cancel to 10<sup>−3</sup>–10<sup>−5</sup>.</td><td>The cancellation comes from applying the sin θ Coriolis force to the equilibrium tide but not to the dynamical tide. Applied to both, the retrograde torque is 7× above TAR without the terms and 840× above TAR with them (q = 5).</td><td>Yes: Fuller's partial inclusion is inconsistent and should not be used for q ≳ 2.</td></tr>
+<tr><td>4. Robustness of r-waves</td><td>Insensitive to r<sub>in</sub> (≤ 12%) but sensitive to the inner condition (×0.02–400).</td><td>Full Coriolis has a regular centre. Results are identical to 0.1% across starting radius 10<sup>−4</sup>–10<sup>−3</sup> R and starting vectors, and lie within ×1.8–2.9 of Fuller's prescription.</td><td>Yes, to a factor of 3.</td></tr>
+<tr><td>5. Spin-down of super-synchronous WDs</td><td>t<sub>sd</sub> up to 10<sup>19</sup> yr in the weak band.</td><td>See the <a href="#q5">table</a>: for P<sub>orb</sub> = 5–10 min, 10<sup>1</sup>–10<sup>8</sup> yr at every spin.</td><td>Order of magnitude, given the composition caveat.</td></tr>
+</tbody></table>
+
+<h2 id="de">Realistic composition transitions remove the sharp N² spikes</h2>
+<p>In version 1 the C/He and He/H transitions were tanh steps of chosen width. Here every ion species is in diffusive equilibrium: gravity, the electron electric field, ion partial pressure and the liquid Coulomb chemical potential balance, with He and H layer masses fixed at 10<sup>−2</sup> M and 10<sup>−4</sup> M. The structure is rebuilt with that profile, five times, to self-consistency.</p>
+<p>Carbon and helium have the same μ<sub>e</sub> = 2, so their separating force is only the small ion-pressure and Coulomb terms. The C/He transition is therefore broad. At T<sub>c</sub> = 10<sup>7</sup> K its centre sits at log q = −2.40, with a 10–90% span of about 1.2 dex and a He tail reaching X<sub>He</sub> = 10<sup>−3</sup> at log q = −0.5. At T<sub>c</sub> = 4×10<sup>6</sup> K: log q = −2.13, span 0.65 dex. The He/H transition sits at log q = −4.14 with a 0.6 dex span.</p>
+<p>The C/He N² spike disappears, and with it most of the low-frequency excitation:</p>
+<div class="scroll"><table>
+<thead><tr><th>Model (0.6 M<sub>☉</sub> CO)</th><th>F non-rot, 0.005–0.02</th><th>0.02–0.08</th></tr></thead>
+<tbody>
+<tr><td>Sharp tanh, w = 0.02 dex (v1 baseline)</td><td>1.9e-11</td><td>1.0e-8</td></tr>
+<tr><td>Smooth tanh, w = 0.15 dex</td><td>4.4e-13</td><td>7.7e-8</td></tr>
+<tr><td>Diffusive equilibrium, T<sub>c</sub> = 10<sup>7</sup> K</td><td>1.9e-17</td><td>1.8e-8</td></tr>
+<tr><td>Diffusive equilibrium, T<sub>c</sub> = 4×10<sup>6</sup> K</td><td>2.3e-12</td><td>2.0e-6</td></tr>
+<tr><td>Fuller &amp; Lai 2012 fit 20 ω̂<sup>5</sup> (at 0.01 / 0.04)</td><td>2e-9</td><td>2e-6</td></tr>
+</tbody></table></div>
+<p class="mute">Geometric means over the ω̂ window.</p>
+<p>Fuller's ω̂<sup>5</sup> envelope is the sharp-jump limit. In diffusive equilibrium the low-frequency torque (ω̂ ≲ 0.02, P<sub>orb</sub> ≳ 30 min for a non-spinning white dwarf) is 10<sup>3</sup>–10<sup>8</sup> below it. Whether a given white dwarf has reached diffusive equilibrium at log q ≈ −2 depends on its cooling history, so real stars probably lie between the sharp and equilibrium profiles. Deciding where needs models with time-dependent element diffusion. This is now the largest uncertainty in the non-rotating torque; rotation is second.</p>
+<figure><img src="figs/fig7_de.png" alt="Composition profiles, Brunt–Väisälä frequency and non-rotating torque for tanh and diffusive-equilibrium models"><figcaption>Left: X(He) (solid) and X(H) (dashed). Middle: N(r). Right: non-rotating F(ω̂) against Fuller &amp; Lai's 20 ω̂<sup>5</sup>.</figcaption></figure>
+
+<h2 id="full">Full Coriolis force: method, checks and results</h2>
+<h3>Method</h3>
+<p>The dynamical tide is expanded in up to L even-parity spherical harmonics, with the full Coriolis force including the sin θ terms. That gives 2L coupled radial equations. They are integrated outward from 10<sup>−3</sup> R with L regular solutions plus one forced solution, re-orthonormalised every step. At r<sub>m</sub> = 0.97R the solution is matched, through the TAR Hough basis, to TAR outer layers with outgoing waves at 0.99R. There 2Ω<sub>s</sub>/N ≲ 0.02, so the TAR holds.</p>
+<p>A Rayleigh friction γ = 0.003ω acts only inside r &lt; 0.78R, where the motion is sub-inertial (2Ω<sub>s</sub> &gt; N). It regularises possible inertial-wave singularities. The torque is the outgoing angular-momentum flux at 0.99R; frictional dissipation in the core is tracked separately.</p>
+<h3>Checks</h3>
+<ul>
+<li><b>TAR limit:</b> with the non-traditional terms switched off, the solver reproduces the Hough-by-Hough TAR solver to 4–5 digits for prograde, retrograde and r-wave cases. Its Hough eigenvalues and overlaps h, g match the separate Hough code to 6 digits.</li>
+<li><b>Slow rotation:</b> at q = 0.5, full/TAR = 1.01.</li>
+<li><b>Convergence</b> (retrograde q = 5, 0.02 ≤ ω̂ ≤ 0.04):
+  <ul>
+  <li>L = 24 → 32: changes &lt; 0.1%.</li>
+  <li>Matching radius 0.97 → 0.985R: 0.4%.</li>
+  <li>Friction boundary 0.78 → 0.6R: 8%.</li>
+  <li>γ = 0.003 → 0.001ω: +26%; inviscid: +60%. So the friction uncertainty is a factor ≤ 1.6.</li>
+  <li>Inner start (Hough or Legendre vectors, r<sub>c</sub> = 10<sup>−4</sup> or 10<sup>−3</sup> R): &lt; 0.1%.</li>
+  </ul></li>
+<li><b>Matching must be far out.</b> Putting the TAR boundary in the core (r<sub>m</sub> = 0.75–0.93) inflates the retrograde torque by up to ×30, because the switch itself launches waves. The torque converges only once r<sub>m</sub> ≥ 0.97 and friction is confined to the deep core.</li>
+<li><b>No attractor-like dissipation:</b> core frictional dissipation scales as γ in all three cases tested (prograde q = 2, retrograde q = 5 and 10), so it vanishes in the inviscid limit. There is no sign of inertial-wave attractors at L ≤ 40.</li>
+</ul>
+<h3>Results (baseline sharp model)</h3>
+<div class="scroll"><table>
+<thead><tr><th>q</th><th>Side</th><th>F full</th><th>F TAR</th><th>F non-rot</th><th>full/TAR</th><th>full/non-rot</th></tr></thead>
+<tbody>
+<tr><td>0.5</td><td>prograde</td><td>1.19e-9</td><td>1.18e-9</td><td>7.97e-10</td><td>1.01</td><td>1.5</td></tr>
+<tr><td>2</td><td>prograde</td><td>1.40e-9</td><td>1.69e-9</td><td>7.97e-10</td><td>0.83</td><td>1.8</td></tr>
+<tr><td>5</td><td>prograde</td><td>1.03e-9</td><td>2.72e-9</td><td>7.97e-10</td><td>0.38</td><td>1.3</td></tr>
+<tr><td>1</td><td>retrograde</td><td>1.66e-10</td><td>3.66e-10</td><td>7.97e-10</td><td>0.45</td><td>0.21</td></tr>
+<tr><td>2</td><td>retrograde</td><td>1.20e-11</td><td>8.15e-12</td><td>7.97e-10</td><td>1.5</td><td>0.015</td></tr>
+<tr><td>3.4</td><td>retrograde</td><td>2.37e-11</td><td>6.0e-16</td><td>7.97e-10</td><td>4×10<sup>4</sup></td><td>0.030</td></tr>
+<tr><td>5</td><td>retrograde</td><td>3.54e-11</td><td>4.2e-14</td><td>7.97e-10</td><td>840</td><td>0.045</td></tr>
+<tr><td>10, ω̂ &lt; 0.025 (r-waves)</td><td>retrograde</td><td>2.19e-8</td><td>7.51e-9</td><td>1.45e-11</td><td>2.9</td><td>1.5×10<sup>3</sup></td></tr>
+<tr><td>10, ω̂ 0.03–0.05 (g-waves)</td><td>retrograde</td><td>3.28e-9</td><td>2.3e-13</td><td>—</td><td>1.4×10<sup>4</sup></td><td>—</td></tr>
+<tr><td>20, ω̂ &lt; 0.025 (r-waves)</td><td>retrograde</td><td>1.89e-8</td><td>1.06e-8</td><td>1.45e-11</td><td>1.8</td><td>1.3×10<sup>3</sup></td></tr>
+</tbody></table></div>
+<p class="mute">Geometric means of |F| over 0.01 ≤ ω̂ ≤ 0.05 (40 frequencies) unless stated. Arithmetic means, which are dominated by resonance peaks, give full/TAR = 1.1, 0.20, 0.68 for prograde q = 0.5, 2, 5: the full calculation has much lower core-cavity peaks.</p>
+<p><b>Why the TAR fails.</b> Fuller's forcing applies the sin θ (non-traditional) Coriolis force to the equilibrium tide but not to the dynamical tide. On the retrograde k = 0 branch the two resulting terms nearly cancel. That cancellation produces the weak band, but it is a property of the inconsistent split. Once the same force acts on the dynamical tide, the residual excitation is 10<sup>2</sup>–10<sup>4</sup> times larger. The non-traditional terms are comparable to the traditional ones in the core, where 2Ω<sub>s</sub> &gt; N, and that is where the forcing acts.</p>
+<p><b>In the diffusive-equilibrium model</b> (T<sub>c</sub> = 10<sup>7</sup> K), all low-frequency torques are far smaller, but the same pattern holds. Geometric means over the same windows: retrograde q = 3.4: full/TAR = 7.2×10<sup>3</sup>, full/non-rotating = 0.21; retrograde q = 5: full/TAR = 12, full/non-rotating = 9.8×10<sup>-3</sup>; retrograde q = 10: full/TAR = 10, full/non-rotating = 3.4×10<sup>6</sup>; prograde q = 2: full/TAR = 2.1, full/non-rotating = 50.</p>
+
+<h2 id="linear">Linear waves: radiative damping instead of breaking</h2>
+<p>Version 1 found that weak-band retrograde waves stay linear (k<sub>r</sub>ξ<sub>r</sub> ≪ 1), so the outgoing-wave condition could not be justified by breaking. Radiative diffusion can still absorb them. I computed the WKB optical depth τ = ∫ K λ<sup>3/2</sup> N³/(ω⁴ r³) dr up to 0.999R. K is the thermal diffusivity, with the opacity implied by each model's radiative T(P) law and L set by T<sub>eff</sub>. τ &gt; 1 means the waves are absorbed before the surface:</p>
+<div class="scroll"><table>
+<thead><tr><th>Wave (λ)</th><th>T<sub>eff</sub> ≈ 10800 K</th><th>≈ 6000 K</th><th>≈ 3300 K</th></tr></thead>
+<tbody>
+<tr><td>r-wave (0.3)</td><td>never (τ ≤ 0.5)</td><td>never</td><td>never</td></tr>
+<tr><td>prograde / non-rotating (6)</td><td>ω̂ ≲ 0.005</td><td>never above 0.003</td><td>never</td></tr>
+<tr><td>retrograde g, q ≈ 3 (100)</td><td>ω̂ ≲ 0.02</td><td>ω̂ ≲ 0.007</td><td>ω̂ ≲ 0.003</td></tr>
+<tr><td>retrograde g, q ≈ 10 (1000)</td><td>ω̂ ≲ 0.04</td><td>ω̂ ≲ 0.015</td><td>ω̂ ≲ 0.007</td></tr>
+</tbody></table></div>
+<p>So in hot white dwarfs the outgoing condition is justified for retrograde g-waves at low frequency even without breaking. It is not justified for r-waves, or for prograde waves at P<sub>orb</sub> ≳ 20–40 min, which neither break nor damp. Those waves reflect and form standing modes, and the torque becomes resonant, possibly with resonance locking (Burkart et al. 2013). Outgoing-wave torques remain a frequency-averaged estimate there, and the τ values depend on my crude envelope, which has no convection zone.</p>
+
+<h2 id="q5">Spin-down of super-synchronous white dwarfs (full Coriolis)</h2>
+<p>t<sub>sd</sub> = I(Ω<sub>s</sub> − Ω)/(T<sub>0</sub>|F|), with M = M′ = 0.6 M<sub>☉</sub> and the baseline sharp model. F is the geometric mean over ±5% in ω (11 frequencies), with all Hough branches included.</p>
+<div class="scroll"><table>
+<thead><tr><th>P<sub>orb</sub> [min]</th><th>P<sub>s</sub>/P<sub>orb</sub></th><th>q</th><th>ω̂</th><th>F full</th><th>t<sub>sd</sub> full [yr]</th><th>F TAR</th><th>t<sub>sd</sub> TAR [yr]</th><th>t<sub>sd</sub> mirrored non-rot [yr]</th></tr></thead>
+<tbody><tr><td>5</td><td>0.5</td><td>2.0</td><td>0.1303</td><td>3.0×10<sup>-9</sup></td><td><b>7.6×10<sup>4</sup></b></td><td>2.3×10<sup>-6</sup></td><td>9.9×10<sup>1</sup></td><td>1.3×10<sup>3</sup></td></tr><tr><td>5</td><td>0.6</td><td>2.5</td><td>0.0869</td><td>1.6×10<sup>-8</sup></td><td><b>9.4×10<sup>3</sup></b></td><td>4.5×10<sup>-9</sup></td><td>3.4×10<sup>4</sup></td><td>2.3×10<sup>2</sup></td></tr><tr><td>5</td><td>0.7</td><td>3.3</td><td>0.0558</td><td>1.9×10<sup>-9</sup></td><td><b>5.3×10<sup>4</sup></b></td><td>6.2×10<sup>-13</sup></td><td>1.6×10<sup>8</sup></td><td>2.7×10<sup>2</sup></td></tr><tr><td>5</td><td>0.8</td><td>5.0</td><td>0.0326</td><td>3.0×10<sup>-10</sup></td><td><b>1.9×10<sup>5</sup></b></td><td>5.3×10<sup>-13</sup></td><td>1.1×10<sup>8</sup></td><td>3.8×10<sup>3</sup></td></tr><tr><td>5</td><td>0.9</td><td>10.0</td><td>0.0145</td><td>1.7×10<sup>-6</sup></td><td><b>1.5×10<sup>1</sup></b></td><td>8.5×10<sup>-8</sup></td><td>3.0×10<sup>2</sup></td><td>1.2×10<sup>5</sup></td></tr><tr><td>10</td><td>0.5</td><td>2.0</td><td>0.0652</td><td>2.0×10<sup>-9</sup></td><td><b>9.2×10<sup>5</sup></b></td><td>1.2×10<sup>-9</sup></td><td>1.5×10<sup>6</sup></td><td>6.3×10<sup>4</sup></td></tr><tr><td>10</td><td>0.6</td><td>2.5</td><td>0.0434</td><td>6.3×10<sup>-10</sup></td><td><b>2.0×10<sup>6</sup></b></td><td>3.1×10<sup>-11</sup></td><td>3.9×10<sup>7</sup></td><td>2.0×10<sup>4</sup></td></tr><tr><td>10</td><td>0.7</td><td>3.3</td><td>0.0279</td><td>2.5×10<sup>-10</sup></td><td><b>3.1×10<sup>6</sup></b></td><td>4.5×10<sup>-15</sup></td><td>1.8×10<sup>11</sup></td><td>4.5×10<sup>5</sup></td></tr><tr><td>10</td><td>0.8</td><td>5.0</td><td>0.0163</td><td>3.3×10<sup>-12</sup></td><td><b>1.4×10<sup>8</sup></b></td><td>7.8×10<sup>-15</sup></td><td>5.9×10<sup>10</sup></td><td>2.2×10<sup>6</sup></td></tr><tr><td>10</td><td>0.9</td><td>10.0</td><td>0.0072</td><td>8.3×10<sup>-9</sup></td><td><b>2.5×10<sup>4</sup></b></td><td>5.7×10<sup>-9</sup></td><td>3.6×10<sup>4</sup></td><td>4.5×10<sup>7</sup></td></tr><tr><td>20</td><td>0.5</td><td>2.0</td><td>0.0326</td><td>4.5×10<sup>-11</sup></td><td><b>3.3×10<sup>8</sup></b></td><td>1.1×10<sup>-10</sup></td><td>1.3×10<sup>8</sup></td><td>9.9×10<sup>5</sup></td></tr><tr><td>20</td><td>0.6</td><td>2.5</td><td>0.0217</td><td>4.6×10<sup>-11</sup></td><td><b>2.1×10<sup>8</sup></b></td><td>1.5×10<sup>-12</sup></td><td>6.8×10<sup>9</sup></td><td>7.2×10<sup>6</sup></td></tr><tr><td>20</td><td>0.7</td><td>3.3</td><td>0.0140</td><td>9.0×10<sup>-13</sup></td><td><b>7.0×10<sup>9</sup></b></td><td>1.8×10<sup>-17</sup></td><td>3.6×10<sup>14</sup></td><td>9.8×10<sup>7</sup></td></tr><tr><td>20</td><td>0.8</td><td>5.0</td><td>0.0081</td><td>3.8×10<sup>-14</sup></td><td><b>9.6×10<sup>10</sup></b></td><td>2.3×10<sup>-17</sup></td><td>1.6×10<sup>14</sup></td><td>6.6×10<sup>8</sup></td></tr><tr><td>20</td><td>0.9</td><td>10.0</td><td>0.0036</td><td>2.7×10<sup>-10</sup></td><td><b>6.0×10<sup>6</sup></b></td><td>1.5×10<sup>-10</sup></td><td>1.1×10<sup>7</sup></td><td>4.0×10<sup>10</sup></td></tr><tr><td>40</td><td>0.5</td><td>2.0</td><td>0.0163</td><td>7.5×10<sup>-12</sup></td><td><b>1.6×10<sup>10</sup></b></td><td>2.0×10<sup>-12</sup></td><td>5.9×10<sup>10</sup></td><td>5.7×10<sup>8</sup></td></tr><tr><td>40</td><td>0.6</td><td>2.5</td><td>0.0109</td><td>3.5×10<sup>-13</sup></td><td><b>2.3×10<sup>11</sup></b></td><td>1.4×10<sup>-14</sup></td><td>5.8×10<sup>12</sup></td><td>4.6×10<sup>9</sup></td></tr><tr><td>40</td><td>0.7</td><td>3.3</td><td>0.0070</td><td>2.5×10<sup>-14</sup></td><td><b>2.0×10<sup>12</sup></b></td><td>9.3×10<sup>-20</sup></td><td>5.4×10<sup>17</sup></td><td>1.3×10<sup>10</sup></td></tr><tr><td>40</td><td>0.8</td><td>5.0</td><td>0.0041</td><td>1.4×10<sup>-15</sup></td><td><b>2.1×10<sup>13</sup></b></td><td>2.7×10<sup>-21</sup></td><td>1.1×10<sup>19</sup></td><td>1.7×10<sup>11</sup></td></tr><tr><td>40</td><td>0.9</td><td>10.0</td><td>0.0018</td><td>3.1×10<sup>-12</sup></td><td><b>4.2×10<sup>9</sup></b></td><td>2.0×10<sup>-12</sup></td><td>6.6×10<sup>9</sup></td><td>4.2×10<sup>13</sup></td></tr></tbody></table></div>
+<p class="mute">The diffusive-equilibrium model would lengthen the low-frequency entries (P<sub>orb</sub> ≥ 20 min) by up to 10<sup>6</sup>. At P<sub>orb</sub> = 5 min the spin is fast enough (Ω<sub>s</sub> ≈ 0.07–0.13 Ω<sub>dyn</sub>) that centrifugal distortion, which is not included, starts to matter.</p>
+
+<h2 id="tar">Version 1 results within the traditional approximation</h2>
+<p>These results stand as statements about the TAR. Where version 2 supersedes them, the answers table above says so.</p>
+<h3 id="calA">Calibration A: the Hough functions behave as they should</h3>
+<p>I solved the Laplace tidal equation for m = ±2, equatorially symmetric, by a Legendre spectral method. The method uses the original momentum and continuity equations, which have no singular points, so the singularity at μ = 1/q never appears. Every eigenvalue agrees to 6–7 digits with an independent shooting solver in θ, and is converged in truncation up to q = 50; q = 100 needs 300 terms. All the checks pass:</p>
+<ul>
+<li>At q = 0, λ = 6 and 20 exactly.</li>
+<li>Prograde k = 0 tends to m² = 4 (4.010 at q = 100).</li>
+<li>Retrograde k = 0 grows as 9q² (λ/q² = 8.96 at q = 100); retrograde k = 2 grows as 49q².</li>
+<li>The r-wave branch is k = −2 in Lee &amp; Saio indexing. It runs to −∞ as q → 1<sup>+</sup> (λ = −10<sup>4</sup> at q = 1.02), crosses zero exactly at q = 6 = l(l+1)/|m| with toroidal l = 3, and tends to m²/9 = 0.444. Its Hough function has no nodes, as Fuller 2014 says.</li>
+<li>The overlap h falls slowly on the prograde branch (0.70 at q = 20) and fast on the retrograde one (h ∝ q<sup>−1.6</sup>). On the r-branch it reaches 0.95 at q = 20.</li>
+<li>g<sub>k2m</sub> vanishes at q = 0 and grows roughly as q (prograde), q<sup>0.7</sup> (r-wave) and q<sup>1.5</sup> (retrograde g). My spectral g matches a direct quadrature of Fuller's eq. A18 to 6 digits, including q &gt; 1, where the integrand is regular because the Hough function obeys ∂<sub>θ</sub>H = mH/sinθ at μ = 1/q.</li>
+</ul>
+<figure><img src="figs/fig1_hough.png" alt="Hough eigenvalues, overlap h and overlap g versus q for four branches"><figcaption>Eigenvalue |λ|, overlap |h<sub>k2m</sub>| and new overlap |g<sub>k2m</sub>| against q.</figcaption></figure>
+<figure style="max-width:520px"><img src="figs/fig1b_rbranch.png" alt="r-wave branch eigenvalue versus q crossing zero at q = 6"><figcaption>r-wave branch: λ &lt; 0 for 1 &lt; q &lt; 6 (evanescent), &gt; 0 beyond.</figcaption></figure>
+
+<h3 id="calB">Calibration B: the non-rotating torque matches Fuller &amp; Lai 2012 only for sharp composition transitions</h3>
+<p>MESA was not available, so I built white-dwarf models from scratch. The equation of state is a single free energy: relativistic Fermi–Dirac electrons at any degeneracy, ideal ions, a liquid Coulomb term and radiation. The structure is a hydrostatic shooting solution. The C/O core carries a 10<sup>−2</sup> M He layer and a 10<sup>−4</sup> M H layer, with tanh transitions in log q of width w. N² is taken from the profile, −g(ρ′/ρ + g/c<sub>s</sub>²), and agrees with the Ledoux formula to 3×10<sup>−6</sup>. Baseline properties: R = 9.17×10<sup>8</sup> cm (Fuller: 8.97×10<sup>8</sup>), I = 0.162 MR² (Fuller: 0.169), ρ<sub>c</sub> = 3.6×10<sup>6</sup> g cm<sup>−3</sup>.</p>
+<p>The forced problem is Fuller &amp; Lai 2014 eqs 20–21 at q = 0. It uses the outgoing-wave condition at 0.99R, applied to the wave part after the local forced response is subtracted, and the regular inner condition. The flux is J̇ = 2m r² Im(δP* ξ<sub>r</sub>), with the physical field equal to 2 Re.</p>
+<div class="scroll"><table>
+<thead><tr><th>Check</th><th>Result</th><th>Pass?</th></tr></thead>
+<tbody>
+<tr><td>Waves launched below the He–C transition</td><td>J̇(r) settles to its 0.99R value just above the C/He transition at 0.84R (right panel). At large λ a second source appears at the core turning point (Q1).</td><td>Yes</td></tr>
+<tr><td>Erratic F</td><td>3.6–7.3 decades of variation within ±9% in ω (Fuller: 2–3)</td><td>Yes</td></tr>
+<tr><td>Local maxima ∝ ω̂<sup>5</sup></td><td>Fitted slope of the peak envelope: 6.6 ± 0.2 (w = 0.02, 0.05), 7.7 (w = 0.005), 10.4 (w = 0.15)</td><td>No</td></tr>
+<tr><td>Envelope level against 20 ω̂<sup>5</sup> (10800 K model)</td><td>w = 0.02: ratio 0.38 at ω̂ = 0.01, 1.2 at 0.03, 0.04 at 0.004. w = 0.15: 10<sup>−7</sup>–0.05. w = 0.005: 0.8–190.</td><td>Within ×3 for 0.01 ≲ ω̂ ≲ 0.045 with w = 0.02 only</td></tr>
+<tr><td>Numerical convergence</td><td>rtol 10<sup>−7</sup>→10<sup>−10</sup>: ≤ 10<sup>−6</sup> change. Model grid doubled: 4-digit agreement. r<sub>out</sub> = 0.97 vs 0.99R: median 0.01 dex (sharp models).</td><td>Yes</td></tr>
+</tbody></table></div>
+<p>The mismatch is physical, not numerical. Fuller's ω̂<sup>5</sup> is the sharp-jump limit (amplitude ∝ ω²/N<sub>b</sub>², flux ∝ amplitude² × N<sub>a</sub>ω/√λ). It holds only while the C/He transition is thin compared with the wavelength. Smooth transitions suppress the low-frequency torque almost exponentially. Very sharp ones raise the core-cavity Q and lift the resonance peaks. I use w = 0.02 dex as the baseline, since it matches Fuller's level best over the middle of his frequency range. The w = 0.15 model is kept as a model-dependence test.</p>
+<figure><img src="figs/fig2_calibB.png" alt="Non-rotating torque versus frequency for four transition widths, N profiles and flux profiles"><figcaption>Left: F(ω̂) for four transition widths against Fuller &amp; Lai's 20 ω̂<sup>5</sup>. Middle: N(r). Right: normalised wave flux J̇(r) after subtracting the local response.</figcaption></figure>
+
+<h3 id="q1">Q1: the retrograde g-wave torque falls as q<sup>−1.4</sup>, not q<sup>−5</sup> or q<sup>−8</sup></h3>
+<p>For each q from 3 to 56 I solved the k = 0 retrograde Hough problem (λ ≈ 9q²) and scanned 500 frequencies in 0.02 &lt; ω̂ &lt; 0.06 with resonance peaks refined. I then fitted F<sub>max</sub> ∝ q<sup>−p</sup> for q ≥ 6 with bootstrap errors. Over that range h ∝ q<sup>−1.58</sup> and λ ∝ q<sup>2.02</sup>, so the analytic estimate is h²λ<sup>−5/2</sup> (Fuller &amp; Lai 2012 eq. 69 with l(l+1) → λ<sub>k</sub>, its l-dependence being [l(l+1)]<sup>−5/2</sup>). That gives p = 8.2.</p>
+<div class="scroll"><table>
+<thead><tr><th>Case</th><th>p</th></tr></thead>
+<tbody>
+<tr><td>Analytic h²λ<sup>−5/2</sup></td><td>8.2</td></tr>
+<tr><td>Fuller 2014 text (λ<sup>−5/2</sup> only)</td><td>5</td></tr>
+<tr><td>Numerical, forcing only above 0.6R, no new terms (C/He-jump excitation)</td><td>6.8 ± 0.3</td></tr>
+<tr><td>Numerical, forcing only above 0.6R, all terms</td><td>3.8 ± 0.2</td></tr>
+<tr><td>Numerical, full star, no new terms</td><td>3.5 ± 0.2</td></tr>
+<tr><td><b>Numerical, full star, all terms (the TAR answer)</b></td><td><b>1.4 ± 0.1</b></td></tr>
+</tbody></table></div>
+<p>Why the full answer is so shallow: a separate λ-scan at fixed ω shows that for λ ≳ 60 the per-unit-forcing torque becomes independent of λ. The wave is then launched at the inner turning point in the degenerate core, where N rises through ω (r ≈ 0.2R at ω̂ = 0.05), not at the C/He jump. The jump-excited part alone falls as λ<sup>−2.0</sup> to λ<sup>−2.9</sup> for λ = 6–200, consistent with Fuller's −5/2. At that turning point N = ω &lt; qω = 2Ω<sub>s</sub>, so the traditional approximation is invalid exactly where the large-q retrograde torque is generated. In TAR the large-q result should therefore be read as an uncontrolled estimate, not a lower bound.</p>
+<figure style="max-width:720px"><img src="figs/fig4_largeq.png" alt="Envelope of retrograde g-wave torque versus q for several forcing choices and the analytic law"><figcaption>Envelope of F (refined peak maxima over 0.02 &lt; ω̂ &lt; 0.06) against q; fits use q ≥ 6.</figcaption></figure>
+<figure><img src="figs/fig3_maps_w002.png" alt="Maps of log F over frequency and q for four Hough branches"><figcaption>Branch-resolved log<sub>10</sub>|F(ω̂, q)| (400 × 100 grid). The resonance ridges are vertical for q ≪ 1 and bend at q ~ 1. Orange lines show where 2Ω<sub>s</sub> equals N at the C/He spike (solid) and in the core at R/2 (dashed); TAR fails to their right. Red dotted: Ω<sub>s</sub> = 0.3 Ω<sub>dyn</sub>. The white stripe at q ≈ 3.4 is the near-cancellation of the two new forcing terms.</figcaption></figure>
+
+<h3 id="q2">Q2: retrograde torques are weak for 2 ≲ q ≲ 6 and r-waves dominate above</h3>
+<p>For equal |ω| and equal spin (hence equal q), the geometric-mean ratio F<sub>retro</sub>/F<sub>pro</sub> in the baseline model is:</p>
+<ul>
+<li>0.76–0.89 at q = 0.1</li>
+<li>0.38–0.46 at q = 0.5</li>
+<li>0.10–0.14 at q = 1</li>
+<li>(1.5–3.5)×10<sup>−3</sup> at q = 2</li>
+<li>2×10<sup>−6</sup>–6×10<sup>−5</sup> at q = 3–5</li>
+<li>For q &gt; 6, where r-waves propagate to 0.99R (ω̂ ≲ 0.02–0.03), retrograde exceeds prograde by 24–430 in 0.005 &lt; ω̂ &lt; 0.02 and by up to 800 below.</li>
+</ul>
+<p>Above the r-wave cut-off the retrograde torque falls back to 10<sup>−2</sup>–10<sup>−5</sup> of prograde. That cut-off is a new finding: small-λ r-waves meet their Lamb frequency √λ c<sub>s</sub>/r below 0.99R once ω̂ ≳ 0.02–0.03, so no outgoing solution exists at Fuller's boundary. In the (P<sub>orb</sub>, P<sub>s</sub>) plane the region with F<sub>rot</sub> &lt; 10<sup>−2</sup> F<sub>non-rot</sub> covers P<sub>s</sub>/P<sub>orb</sub> from 0.57 (5 min), 0.39 (10 min), 0.50 (20 min) or 0.44 (40 min) up to 0.83–0.85, with patches further down. On the prograde side, rotation raises F by ×2.7–8 for q = 2–20 in the baseline (×1.2–14 across models); Fuller called this dependence "weak".</p>
+
+<h3 id="q3">Q3: the Coriolis-on-equilibrium-tide terms matter, and the two of them nearly cancel</h3>
+<p>The new terms are the radial non-traditional Coriolis force on ξ<sup>eq</sup> (h m q ρω²ξ<sub>⊥</sub><sup>eq</sup>) and the horizontal one, which enters continuity as −g<sub>k2m</sub>ξ<sub>r</sub><sup>eq</sup>/r. The traditional (cos θ) part of the Coriolis force on ξ<sup>eq</sup> cancels exactly against the −ξ<sub>h</sub><sup>eq</sup> piece. That is why only sin θ terms survive and why g → 0 at q = 0.</p>
+<ul>
+<li>Retrograde k = 0: removing the new terms raises F by more than ×2 from q ≈ 1.1. F<sub>full</sub>/F<sub>no new</sub> is 1.85 at q = 1, 0.14 at q = 2, 3×10<sup>−5</sup> at q ≈ 3.4, and 4×10<sup>−3</sup>–1.2×10<sup>−2</sup> for q = 5–20.</li>
+<li>Prograde k = 0: the ratio passes 2 at q ≈ 8.6 and reaches 5.1 at q = 20.</li>
+<li>r-waves: the ratio is 0.18–0.25 throughout.</li>
+<li>Dropping only one of the two new terms overestimates the retrograde F by up to 10<sup>5</sup>. Each term alone excites waves strongly; together they nearly cancel.</li>
+<li>These ratios are identical to 4 digits under rtol 10<sup>−8</sup> → 10<sup>−10</sup> and under a model with twice the radial grid.</li>
+</ul>
+<figure><img src="figs/fig5_newterms.png" alt="Ratio of torque with and without the new forcing terms versus q"><figcaption>Left: F<sub>full</sub>/F<sub>no new terms</sub> (geometric mean over 0.005 &lt; ω̂ &lt; 0.08); grey band = within ×2. Right: dropping one new term only.</figcaption></figure>
+
+<h3 id="q4">Q4: the r-wave torque depends on the inner boundary treatment</h3>
+<p>For λ &lt; 2 there is no regular solution at the centre. Changes of the r-wave F envelope in three frequency windows, relative to Fuller's prescription (positive Frobenius root, r<sub>in</sub> = 10<sup>−3</sup> R), at q = 7, 10 and 20:</p>
+<div class="scroll"><table>
+<thead><tr><th>Inner treatment</th><th>Baseline CO</th><th>Cool CO (T<sub>c</sub> = 2×10<sup>6</sup> K)</th><th>He 0.3 M<sub>☉</sub></th></tr></thead>
+<tbody>
+<tr><td>Positive root, r<sub>in</sub> = 1.2×10<sup>−4</sup> or 10<sup>−2</sup> R</td><td>0.96–1.00</td><td>0.91–1.03</td><td>0.89–1.04</td></tr>
+<tr><td>Positive root, r<sub>in</sub> = 0.1 R</td><td>0.03–22</td><td>0.002–1.04</td><td>0.99–94</td></tr>
+<tr><td>Negative root (r<sub>in</sub> = 10<sup>−3</sup>, 10<sup>−2</sup>)</td><td>0.06–61</td><td>0.02–385</td><td>0.03–5.5</td></tr>
+<tr><td>Rigid wall ξ<sub>r</sub> = 0 at 10<sup>−3</sup> R</td><td>0.52–1.23</td><td>0.24–2.05</td><td>0.94–1.06</td></tr>
+<tr><td>Free surface δP = 0 at 10<sup>−3</sup> R</td><td>0.12–3.4</td><td>0.02–1.25</td><td>0.46–1.33</td></tr>
+<tr><td>Rigid or free at 10<sup>−2</sup> R</td><td>0.03–7.9</td><td>0.006–1.06</td><td>0.30–41</td></tr>
+</tbody></table></div>
+<p>Fuller's statement that F is insensitive to r<sub>in</sub> is confirmed (≤ 12%), but only inside his prescription. Any other plausible inner condition moves the r-wave torque by more than ×2 in some windows, and by up to ×60–400 in the CO models with the other root. Branches with λ &gt; 2 are insensitive to all of these (median change 10<sup>−7</sup> dex). By the brief's criterion the traditional-approximation r-wave result is therefore not robust. This is a reportable negative result.</p>
+<h4>Model dependence</h4>
+<div class="scroll"><table>
+<thead><tr><th>Model</th><th>F non-rot (0.02–0.08)</th><th>F<sub>retro</sub>/F<sub>nr</sub> q = 2</th><th>q = 3.4</th><th>q = 10</th><th>F<sub>pro</sub>/F<sub>nr</sub> q = 10</th><th>r-wave F, q = 10</th><th>r/pro, q = 10</th></tr></thead>
+<tbody>
+<tr><td>CO 0.6, T<sub>c</sub> 10<sup>7</sup> K, w 0.02 (baseline)</td><td>1.0e-8</td><td>5.2e-3</td><td>1.3e-4</td><td>7.8e-5</td><td>6.5</td><td>4.7e-10</td><td>150</td></tr>
+<tr><td>CO 0.6, T<sub>c</sub> 10<sup>7</sup> K, w 0.15</td><td>7.7e-8</td><td>1.5e-4</td><td>1.1e-6</td><td>1.5e-5</td><td>8.9</td><td>6.6e-10</td><td>2.4e5</td></tr>
+<tr><td>CO 0.6, T<sub>c</sub> 4×10<sup>6</sup> K, w 0.02</td><td>2.5e-8</td><td>1.9e-2</td><td>3.5e-4</td><td>4.7e-3</td><td>2.8</td><td>1.4e-9</td><td>42</td></tr>
+<tr><td>CO 0.6, T<sub>c</sub> 2×10<sup>6</sup> K, w 0.02</td><td>6.5e-9</td><td>8.3e-2</td><td>6.0e-3</td><td>0.24</td><td>2.2</td><td>9.1e-10</td><td>9.7</td></tr>
+<tr><td>He 0.3, T<sub>c</sub> 10<sup>7</sup> K, w 0.02</td><td>1.6e-11</td><td>1.2e-3</td><td>9.6e-6</td><td>6.0e-7</td><td>6.4</td><td>2.4e-13</td><td>2.8e3</td></tr>
+</tbody></table></div>
+<p class="mute">Geometric means; retro and pro columns over 0.02 &lt; ω̂ &lt; 0.08, r-wave columns over 0.002–0.015. Proxies for T<sub>eff</sub> ≈ 10800, 6000 and 3300 K. The He model has a 10<sup>−3</sup> M H layer; Fuller &amp; Lai 2013 used about 4×10<sup>−3</sup> M.</p>
+<p>The sign of every effect survives in all five models. The sizes do not: the weak-band suppression ranges from 10<sup>−2</sup> to 10<sup>−6</sup>. The r-wave torque itself is stable within ×5 across the CO models, because it has long wavelengths and does not care about transition sharpness. The r/prograde ratio inherits all of the prograde model dependence.</p>
+<h4>Validity checks</h4>
+<ul>
+<li><b>Nonlinearity:</b> I took k<sub>r</sub>|ξ<sub>r</sub>| at 0.99R and continued it outward with WKB to 0.999R. Prograde and non-rotating waves reach ≳ 1 for P<sub>orb</sub> ≲ 20 min and stay below 1 at 40–60 min, consistent with Fuller's "not always nonlinear for P ≳ 45 min". In the weak band, retrograde g-waves stay at 10<sup>−5</sup>–10<sup>−1</sup> for P<sub>orb</sub> ≥ 10 min, so they do not break and the outgoing condition is not justified there. r-waves (q = 10) reach 10–20 at 5–10 min, about 2 at 20 min and 0.1 at 40 min. Caveat: my envelope has no convection zone.</li>
+<li><b>TAR validity:</b> TAR fails inside the radius where N = 2Ω<sub>s</sub>. For the spin-down cases that radius is 0.58–0.74R at P<sub>orb</sub> = 5 min (the whole core cavity), 0.30–0.53R at 10 min, 0.14–0.27R at 20 min and 0.07–0.13R at 40 min. The cavity resonances and the turning-point source are therefore inside the invalid region at short periods. Centrifugal distortion stays small: Ω<sub>s</sub>/Ω<sub>dyn</sub> ≤ 0.13 for every case in the table.</li>
+</ul>
+
+
+
+<h2 id="rederived">Quantities re-derived because the brief had lost them</h2>
+<ul>
+<li><b>Sign of m:</b> perturbations go as e<sup>imφ−iωt</sup> with ω &gt; 0, so m = +2 is prograde (Ω &gt; Ω<sub>s</sub>) and m = −2 retrograde. The Laplace operator then carries +qm(1+q²μ²)/(1−q²μ²)².</li>
+<li><b>g<sub>k2m</sub>:</b> I derived it as the sin θ Coriolis force acting on ξ<sub>r</sub><sup>eq</sup>; it equals Fuller's A18, and in spectral form g = q m s<sub>2</sub> − 4qQ<sub>3</sub>τ<sub>3</sub>. It vanishes at q = 0, so the brief's g → l(l+1) is wrong. The cos θ part of the Coriolis force on ξ<sup>eq</sup> cancels exactly.</li>
+<li><b>r-branch:</b> k = −2. λ = 0 exactly at q = 6, where the toroidal l = 3 pure r-mode sits. Its Hough function has no nodes. A second symmetric r-branch (k = −4) turns positive at q = 15.</li>
+<li><b>Flux:</b> J̇ = 2m r² Im(δP* ξ<sub>r</sub>) for a physical field equal to 2 Re, and F = W<sub>22</sub>² J̇/T<sub>0</sub> with W<sub>22</sub>² = 3π/10.</li>
+<li><b>Brief corrections:</b> Fuller 2012 solves the total response. Yu 2020's authors are Yu, Weinberg &amp; Fuller. Fuller 2014 gives no value of r<sub>in</sub>. A "line of constant |ω| crossing synchronization" does not exist, so I used cuts at fixed P<sub>orb</sub>.</li>
+</ul>
+
+<h2 id="disagree">Where this work disagrees with Fuller &amp; Lai</h2>
+<ol>
+<li><b>Non-rotating envelope (2012).</b> Sharp tanh steps give a slope of 6.6–10, not 5. Diffusive-equilibrium profiles put the torque at ω̂ ≲ 0.02 10<sup>3</sup>–10<sup>8</sup> below 20 ω̂<sup>5</sup>. The ω̂<sup>5</sup> law needs sharp composition features.</li>
+<li><b>Retrograde suppression (2014: λ<sup>−5/2</sup> ∝ q<sup>−5</sup>).</b> Redone in the TAR it is q<sup>−1.4</sup>. With full Coriolis there is no suppression with q: the torque is 2–33% of non-rotating for q = 2–10.</li>
+<li><b>Weak region near q ≈ 4 (2014).</b> It exists in the TAR, at 10<sup>−5</sup>–10<sup>−8</sup> of non-rotating. With full Coriolis it shrinks to a 20–70× suppression at q ≈ 2–5.</li>
+<li><b>New forcing terms (2014).</b> Applying the sin θ Coriolis force to the equilibrium tide only is inconsistent. The near-cancellation it produces disappears in the full calculation, where the torque is 840× above the TAR value at q = 5.</li>
+<li><b>Prograde weak q-dependence (2014).</b> Confirmed: the full Coriolis torque is 1.3–1.8× non-rotating for q = 0.5–5, and the TAR overestimates it by up to 2.6× at q = 5.</li>
+<li><b>r-waves stronger than prograde (2014).</b> Confirmed: about 10<sup>3</sup>× non-rotating in the r-wave band. Fuller's inner prescription is within a factor of 3 of the regular full-Coriolis answer. The r-waves exist only below ω̂ ≈ 0.02–0.03 for an outgoing boundary at 0.99R, and they are neither damped nor broken at P<sub>orb</sub> ≳ 30 min.</li>
+</ol>
+
+<h2 id="notdone">Assumptions and what is still not done</h2>
+<ul>
+<li><b>Assumptions:</b>
+  <ul>
+  <li>Cowling approximation; rigid aligned rotation; no centrifugal distortion.</li>
+  <li>Full Coriolis out to 0.97R, TAR in 0.97–0.99R; outgoing waves at 0.99R.</li>
+  <li>Rayleigh friction 0.003ω below 0.78R, with a factor ≤ 1.6 effect.</li>
+  <li>Models: 0.6 M<sub>☉</sub> 50/50 C/O with M<sub>He</sub> = 10<sup>−2</sup> M and M<sub>H</sub> = 10<sup>−4</sup> M; an isothermal core with a Kramers radiative envelope and no convection; T<sub>c</sub> as the stand-in for T<sub>eff</sub>.</li>
+  <li>Diffusive equilibrium neglects thermal diffusion and treats C/O as a single species.</li>
+  </ul></li>
+<li><b>Not done:</b>
+  <ul>
+  <li><b>Time-dependent diffusion.</b> The real composition profiles, which now dominate the uncertainty in the low-frequency torque, would need MESA or a similar code.</li>
+  <li><b>Standing modes for linear waves.</b> A mode-based treatment with resonance locking, for r-waves and slow prograde waves that neither break nor damp.</li>
+  <li><b>External code checks.</b> MESA and GYRE were not available, so there is no independent check with them.</li>
+  <li><b>Full-Coriolis coverage.</b> No full-Coriolis map over the whole (ω, q) plane; I ran 9 q values, a large-q scan and the spin-down table. There are no full-Coriolis runs on the cool CO or He models; their diffusive-equilibrium builds were interrupted.</li>
+  <li><b>Physics left out.</b> Non-Cowling gravity, centrifugal effects and differential rotation.</li>
+  <li><b>Optional work-plan step 10.</b> The orbital evolution track was not run.</li>
+  </ul></li>
+</ul>
+<p class="mute">Sources: Fuller &amp; Lai 2011 (arXiv:1009.3316), 2012 (arXiv:1108.4910), 2013 (arXiv:1211.0624), 2014 (arXiv:1406.2717); Yu, Weinberg &amp; Fuller 2020 (arXiv:2005.03058); Townsend 2020 (arXiv:2006.12596); Burkart et al. 2013 on resonance locking. Code, models and raw results are in the accompanying zip.</p>
+</main>
+</body>
+</html>

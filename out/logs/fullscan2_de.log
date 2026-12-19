@@ -1,0 +1,4 @@
+q= 5.00 m=-2  gm|F_full|=2.029e-14 mean|F_full|=2.429e-13  gm|F_tar|=1.738e-15 Dcore/Fout med=3047916.88 (277s)
+q= 3.40 m=-2  gm|F_full|=4.323e-13 mean|F_full|=1.121e-12  gm|F_tar|=6.021e-17 Dcore/Fout med=27350.28 (350s)
+q= 2.00 m=+2  gm|F_full|=1.028e-10 mean|F_full|=1.214e-07  gm|F_tar|=4.983e-11 Dcore/Fout med=69.09 (374s)
+q=10.00 m=-2  gm|F_full|=1.332e-08 mean|F_full|=1.191e-05  gm|F_tar|=1.334e-09 Dcore/Fout med=7.66 (226s)

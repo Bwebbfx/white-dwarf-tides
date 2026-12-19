@@ -1,0 +1,10 @@
+co06_cool_w002 time 6.6s maxsteps 6064
+  [0.003,0.005] maxF=4.209e-10 at 0.0042  maxF/om^5=328.28  minF=1.27e-21  frac_neg=0.00
+  [0.005,0.01] maxF=1.070e-07 at 0.0083  maxF/om^5=2648.81  minF=2.53e-16  frac_neg=0.00
+  [0.01,0.02] maxF=1.230e-05 at 0.0183  maxF/om^5=6004.00  minF=4.23e-18  frac_neg=0.00
+  [0.02,0.04] maxF=8.316e-04 at 0.0330  maxF/om^5=21285.39  minF=5.68e-13  frac_neg=0.00
+  [0.04,0.08] maxF=1.323e-08 at 0.0800  maxF/om^5=0.00  minF=4.30e-10  frac_neg=0.00
+  [0.08,0.15] maxF=9.454e-03 at 0.1067  maxF/om^5=683.08  minF=0.00e+00  frac_neg=0.00
+./code/scan_nonrot.py:19: RuntimeWarning: divide by zero encountered in divide
+  r=np.abs(np.log10(np.abs(out['F0.97'])/np.abs(out['F0.99'])))
+  r_out 0.97 vs 0.99: median |dlog F| 0.027, 90pct 0.231

@@ -1,0 +1,6 @@
+q=5 m=-2 base L24 g.003 rf.78 rm.97   gm|F|=1.366e-10 mean|F|=5.081e-10 (86s)
+q=5 m=-2 L32                          gm|F|=1.366e-10 mean|F|=5.081e-10 (334s)
+q=5 m=-2 g.001                        gm|F|=1.721e-10 mean|F|=6.962e-10 (88s)
+q=5 m=-2 rf.6                         gm|F|=1.475e-10 mean|F|=5.667e-10 (89s)
+q=5 m=-2 no friction                  gm|F|=2.204e-10 mean|F|=8.724e-10 (94s)
+q=5 m=-2 rm.985                       gm|F|=1.372e-10 mean|F|=5.126e-10 (94s)

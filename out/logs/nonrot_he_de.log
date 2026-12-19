@@ -1,0 +1,10 @@
+he03_de time 22.0s maxsteps 21822
+  [0.003,0.005] maxF=2.698e-20 at 0.0050  maxF/om^5=0.00  minF=6.43e-27  frac_neg=0.00
+  [0.005,0.01] maxF=8.014e-19 at 0.0098  maxF/om^5=0.00  minF=2.93e-28  frac_neg=0.00
+  [0.01,0.02] maxF=5.485e-17 at 0.0191  maxF/om^5=0.00  minF=7.24e-24  frac_neg=0.00
+  [0.02,0.04] maxF=3.428e-13 at 0.0395  maxF/om^5=0.00  minF=3.41e-21  frac_neg=0.00
+  [0.04,0.08] maxF=1.761e-10 at 0.0785  maxF/om^5=0.00  minF=2.32e-19  frac_neg=0.00
+  [0.08,0.15] maxF=6.172e-08 at 0.1276  maxF/om^5=0.00  minF=0.00e+00  frac_neg=0.00
+./code/scan_nonrot.py:19: RuntimeWarning: divide by zero encountered in divide
+  r=np.abs(np.log10(np.abs(out['F0.97'])/np.abs(out['F0.99'])))
+  r_out 0.97 vs 0.99: median |dlog F| 1.389, 90pct 3.143

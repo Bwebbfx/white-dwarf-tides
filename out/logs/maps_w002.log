@@ -1,0 +1,38 @@
+pro_k0 done 53s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "./code/rotmap.py", line 37, in one_q
+    lam, h, g = branch_funcs(branch)(q)
+                ~~~~~~~~~~~~^^^^^^^^
+  File "./code/rotmap.py", line 19, in branch_funcs
+    f = {k: interp1d(lq, b[k][s], kind='cubic', bounds_error=False, fill_value=np.nan)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/interpolate/_interpolate.py", line 432, in __init__
+    self._spline = make_interp_spline(xx, yy, k=order,
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+                                      check_finite=False)
+                                      ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/interpolate/_bsplines.py", line 1793, in make_interp_spline
+    raise ValueError("Expect x to not have duplicates")
+ValueError: Expect x to not have duplicates
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./code/run_maps.py", line 13, in <module>
+    out = run_map(path, br, qs, om, nproc=2)
+  File "./code/rotmap.py", line 57, in run_map
+    rows = p.map(one_q, args, chunksize=1)
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ValueError: Expect x to not have duplicates

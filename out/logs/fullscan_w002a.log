@@ -1,0 +1,5 @@
+q= 2.00 m=+2  gm|F| full(out)=1.652e-09 tar=1.689e-09 ratio=9.78e-01 | mean|F| full=2.959e-08 tar=1.679e-07 ratio=1.76e-01 | Dcore/Fout med=2.06  (357s)
+q= 0.50 m=+2  gm|F| full(out)=1.147e-09 tar=1.177e-09 ratio=9.75e-01 | mean|F| full=1.596e-08 tar=1.469e-08 ratio=1.09e+00 | Dcore/Fout med=0.52  (145s)
+q= 5.00 m=+2  gm|F| full(out)=2.309e-09 tar=2.722e-09 ratio=8.48e-01 | mean|F| full=1.922e-08 tar=2.575e-07 ratio=7.46e-02 | Dcore/Fout med=4.08  (302s)
+q= 1.00 m=-2  gm|F| full(out)=2.116e-10 tar=3.658e-10 ratio=5.78e-01 | mean|F| full=2.575e-09 tar=6.131e-09 ratio=4.20e-01 | Dcore/Fout med=3.52  (709s)
+q= 2.00 m=-2  gm|F| full(out)=5.220e-11 tar=8.147e-12 ratio=6.41e+00 | mean|F| full=1.002e-09 tar=4.302e-10 ratio=2.33e+00 | Dcore/Fout med=84.49  (338s)

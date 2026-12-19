@@ -1,0 +1,11 @@
+q=  3.0 lam=     74.4 (lam/q2=8.271) h=2.851e-01 g=   -22.08  Fmax=5.972e-08 Fgm=1.650e-12 | std: max=2.053e-09 gm=3.518e-12 | unit-h forcing gm=4.329e-11
+q=  4.0 lam=    133.5 (lam/q2=8.346) h=1.761e-01 g=   -35.81  Fmax=1.304e-09 Fgm=1.266e-12 | std: max=5.512e-10 gm=1.396e-12 | unit-h forcing gm=4.502e-11
+q=  5.0 lam=    210.6 (lam/q2=8.425) h=1.210e-01 g=   -51.35  Fmax=7.070e-10 Fgm=1.241e-12 | std: max=8.884e-11 gm=6.430e-13 | unit-h forcing gm=4.388e-11
+q=  6.0 lam=    305.7 (lam/q2=8.491) h=8.925e-02 g=   -68.47  Fmax=2.942e-10 Fgm=1.159e-12 | std: max=6.304e-11 gm=3.232e-13 | unit-h forcing gm=4.058e-11
+q=  8.0 lam=    549.8 (lam/q2=8.590) h=5.549e-02 g=  -106.93  Fmax=1.385e-10 Fgm=5.947e-13 | std: max=1.467e-11 gm=6.782e-14 | unit-h forcing gm=2.203e-11
+q= 10.0 lam=    865.8 (lam/q2=8.658) h=3.858e-02 g=  -150.41  Fmax=4.234e-11 Fgm=3.066e-13 | std: max=2.513e-12 gm=1.865e-14 | unit-h forcing gm=1.253e-11
+q= 14.0 lam=   1713.9 (lam/q2=8.744) h=2.248e-02 g=  -250.50  Fmax=1.275e-11 Fgm=6.650e-14 | std: max=3.305e-13 gm=1.697e-15 | unit-h forcing gm=3.359e-12
+q= 20.0 lam=   3525.9 (lam/q2=8.815) h=1.280e-02 g=  -428.81  Fmax=7.534e-12 Fgm=8.084e-15 | std: max=7.160e-14 gm=9.681e-17 | unit-h forcing gm=5.908e-13
+q= 28.0 lam=   6950.0 (lam/q2=8.865) h=7.578e-03 g=  -711.03  Fmax=1.274e-12 Fgm=4.884e-16 | std: max=4.420e-15 gm=2.749e-18 | unit-h forcing gm=4.786e-14
+q= 40.0 lam=  14246.0 (lam/q2=8.904) h=4.372e-03 g= -1214.49  Fmax=2.094e-13 Fgm=1.814e-17 | std: max=1.962e-16 gm=1.999e-20 | unit-h forcing gm=1.046e-15
+q= 56.0 lam=  28006.0 (lam/q2=8.930) h=2.612e-03 g= -2011.90  Fmax=6.317e-14 Fgm=7.385e-18 | std: max=1.254e-17 gm=5.621e-22 | unit-h forcing gm=8.236e-17

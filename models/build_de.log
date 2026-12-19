@@ -1,0 +1,27 @@
+co06_hot_de
+  DE iter 0: transitions (log q centre, tanh-equivalent width): ['-2.360', '0.225', '-4.118', '0.104']  R=9.16915e+08
+  DE iter 1: transitions (log q centre, tanh-equivalent width): ['-2.494', '0.277', '-4.152', '0.130']  R=9.13855e+08
+  DE iter 2: transitions (log q centre, tanh-equivalent width): ['-2.376', '0.282', '-4.146', '0.132']  R=9.13242e+08
+  DE iter 3: transitions (log q centre, tanh-equivalent width): ['-2.411', '0.277', '-4.143', '0.131']  R=9.13318e+08
+  DE iter 4: transitions (log q centre, tanh-equivalent width): ['-2.404', '0.278', '-4.144', '0.131']  R=9.13330e+08
+co06_hot_de saved R=9.13326e+08 I=0.1629 120s
+co06_warm_de
+  DE iter 0: transitions (log q centre, tanh-equivalent width): ['-2.146', '0.137', '-4.054', '0.075']  R=8.84798e+08
+  DE iter 1: transitions (log q centre, tanh-equivalent width): ['-2.137', '0.151', '-4.068', '0.086']  R=8.84049e+08
+  DE iter 2: transitions (log q centre, tanh-equivalent width): ['-2.121', '0.149', '-4.064', '0.087']  R=8.83958e+08
+  DE iter 3: transitions (log q centre, tanh-equivalent width): ['-2.130', '0.148', '-4.063', '0.086']  R=8.83975e+08
+  DE iter 4: transitions (log q centre, tanh-equivalent width): ['-2.127', '0.148', '-4.063', '0.086']  R=8.83975e+08
+co06_warm_de saved R=8.83975e+08 I=0.1728 122s
+co06_cool_de
+Traceback (most recent call last):
+  File "./models/build_de.py", line 10, in <module>
+    mod,prof,hist=build_de_model(n_iter=5,**cases[name])
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./models/diffeq.py", line 161, in build_de_model
+    prof = de_profile(mod, core, MHe_frac, MH_frac, coulomb=coulomb)
+  File "./models/diffeq.py", line 117, in de_profile
+    c2 = brentq(lambda c: np.log(masses(c1, c)[1] / MH_frac), -800, 800, xtol=1e-12) if MH_frac else -800
+         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs
